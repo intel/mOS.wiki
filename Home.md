@@ -10,8 +10,5 @@ Processors outside of the x86_64 architecture designation in Linux are unsupport
 The Linux distribution used by the development team for building, installing, and testing mOS has been CentOS 7.  Other distributions have had almost no testing, and may require that you adapt the build, install instructions to your environment. Unfortunately, the developers will not be able to assist in this work, but you can ask on the mailing list.
 mOS has been tested using Intel(R) Parallel Studio XE 2017 Update 1 for Linux*, which includes Intel(R) MPI Library for Linux* OS, Version 2017 Update 1 Build 20161016 (id: 16418).  Additionally, some testing has been done using MPICH as the MPI runtime, using Intel compilers as the underlying compiler and runtime. Almost no testing using other compilers (e.g. gcc) or MPI runtimes (e.g. mvapich or OpenMPI) has been done. The development team plans to track the Intel(R) Software Tools 2018 Beta programs as they become available.
 
-# Where to get code
-The mOS for HPC source can be checked out from GitHub at [https://github.com/01org/mOS](https://github.com/01org/mOS).   Please see the mOS for HPC v0.4 Administrator's Guide  for further instructions.
-
 # Where to report issues or ask questions
 Register for the mOS for HPC mailing list at [https://lists.01.org/mailman/listinfo/mos-devel](https://lists.01.org/mailman/listinfo/mos-devel). Submit feedback and follow discussions through this list. Please note that this is the only mechanism for interactions with Intel on this project.
