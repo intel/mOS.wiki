@@ -96,7 +96,7 @@
 <p>&nbsp;</p>
 <p>If mOS for HPC has been properly installed and configured the grub boot menu should have an entry for mOS. &nbsp;Please select the 4.9.5_0.4.mos entry during boot.</p>
 <blockquote>
-<p><br /> <span style="color: rgb(0,255,0);"><strong>CentOS Linux (4.9.5_0.4.mos-gac28c00) 7 (Core)</strong></span><br /><span style="color: rgb(0,0,0);"><strong>CentOS Linux (3.10.0-327.36.3.el7.x86_64) 7 (Core)</strong></span><br /><span style="color: rgb(0,0,0);"><strong> CentOS Linux (3.10.0-327.el7.x86_64) 7 (Core)</strong></span></p>
+<p><br /> <span style="color: rgb(0,255,0);"><strong>CentOS Linux (4.9.5_0.4.mos-gac28c00) 7 (Core)</strong></span><br /><span style="color: rgb(0,0,0);">CentOS Linux (3.10.0-327.36.3.el7.x86_64) 7 (Core)</span><br /><span style="color: rgb(0,0,0);">CentOS Linux (3.10.0-327.el7.x86_64) 7 (Core)</span></p>
 <p><span style="color: rgb(0,0,0);"><strong>Use the ^ and v keys to change the selection.</strong></span></p>
 <p><span style="color: rgb(0,0,0);"><strong>Press 'e' to edit the selected item, or 'c' for a command prompt.</strong></span></p></blockquote>
 <h1>Validate operational state</h1>
