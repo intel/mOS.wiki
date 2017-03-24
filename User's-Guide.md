@@ -1,10 +1,13 @@
-<h1>Launching processes with yod</h1>
+
+<h1>Launching applications on mOS for HPC</h1>
+<p>Applications are run under mOS for HPC through the use of a launcher command called&nbsp;<strong><em>yod</em></strong>. &nbsp;Any program not launched with yod will simply run under the Linux kernel. &nbsp;This document discusses how to use yod in conjunction with mpirun but no attempt is made to discuss job schedulers.</p>
+<h2>Launching processes with yod</h2>
 <p>The yod&nbsp;utility of mOS&nbsp;is the fundamental mechanism for spawning Light-weight Kernel (LWK) processes.&nbsp; The syntax is:</p>
 <p style="margin-left: 30.0px;"><code>yod <em>yod-arguments program program-arguments</em></code></p>
 <p>One of yod's&nbsp;principal jobs is to reserve LWK resources (CPUs, memory)&nbsp;for the process being spawned.&nbsp; And yod supports a simple syntax whereby a fraction of LWK resources are reserved.&nbsp; This is useful when launching multiple MPI ranks per node.&nbsp; In such cases, the general pattern looks like this:</p>
 <p style="margin-left: 30.0px;"><code>mpirun -ppn <em>N</em> <em>mpirun-args</em> yod -R 1/<em>N</em> <em>yod-args program program-args</em></code></p>
 <p>This gives each MPI rank an equal portion of the LWK resources.</p>
-<p>Please consult the yod man page for a more thorough description of the yod arguments.</p>
+<p>Please consult the yod man page for a more thorough description of the yod arguments. &nbsp;Please consult the mpirun man page for further information on&nbsp;<em>mpirun-args</em>.</p>
 <p>In addition to those arguments documented in the yod man page, there are some additional backdoor options.&nbsp; These options are considered experimental and could easily change or even disappear in future releases.&nbsp;&nbsp;Some of the backdoor options are described in the table below.&nbsp; All of these are&nbsp;passed to yod via the <code>--opt </code>option.</p>
 <p>&nbsp;</p>
 <table>
