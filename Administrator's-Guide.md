@@ -128,11 +128,15 @@
 <td>top, htop</td>
 <td>Behaves as expected showing CPU utilization, process placement across CPUs</td></tr>
 <tr>
-<td>/proc/meminfo</td>
-<td>Shows memory allocated to Linux only</td></tr>
+<td>
+<p>/proc/meminfo</p>
+<p>free</p></td>
+<td>
+<p>Shows memory allocated to Linux only (mOS takes the designated system memory away from Linux during boot)</p>
+<p>The free command displays Linux memory information only (see /proc/meminfo)</p></td></tr>
 <tr>
 <td>dmesg</td>
 <td>mOS kernel will write information to the syslog, a good place to check for operational health</td></tr>
 <tr>
 <td colspan="1">debugging and profiling tools</td>
-<td colspan="1">mOS maintains compatibility with Linux so that tools such as ptrace, strace, and gdb continue to work as expected. In addition, Intel Parallel Studio XE tools such as Intel(R) Vtune(TM) Amplifier and Intel(R) Advisor also work as designed.</td></tr></tbody></table>
+<td colspan="1">mOS maintains compatibility with Linux so that tools such as ptrace, strace, and gdb continue to work as expected. In addition, Intel Parallel Studio XE tools such as Intel(R) Vtune(TM) Amplifier and Intel(R) Advisor also work as designed</td></tr></tbody></table>
