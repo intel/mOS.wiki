@@ -1,4 +1,3 @@
-
 <p>This document provides the instructions to check out, build, install, boot and validate mOS for HPC. All the instructions provided&nbsp;below are&nbsp;validated on the following system configuration:</p>
 <table>
 <tbody>
@@ -84,7 +83,7 @@
 <h3>2. Update&nbsp;GRUB&nbsp;with the new kernel command line</h3>
 <p>After RPM installation the kernel needs to be added to the grub menu on the compute nodes. The kernel parameters needed are taken from /etc/defaults/grub via the GRUB_CMDLINE_LINUX variable in that file. &nbsp;Please update or replace the GRUB_CMDLINE_LINUX variable in that file as follows:</p>
 <blockquote>
-<p><span style="color: rgb(0,0,0);"><strong>GRUB_CMDLINE_LINUX=&quot;console=tty0 console=ttyS0,115200n8 selinux=0 <a href="http://rd.lvm.lv"><span style="color: rgb(0,0,0);">rd.lvm.lv</span></a>=centos/root <a href="http://rd.lvm.lv"><span style="color: rgb(0,0,0);">rd.lvm.lv</span></a>=centos/swap &nbsp;intel_idle.max_cstate=1 intel_pstate=disable nmi_watchdog=0 mce=ignore_ce tsc=reliable&nbsp;lwkcpus=1.52-67,256-271:69.120-135,188-203:137.2-17,206-221:205.70-85,138-153:19.20-35,224-239:87.88-103,156-171:155.36-51,240-255:223.104-119,172-187 kernelcore=16G movable_node lwkmem=0:16G,1:16G,2:16G,3:16G,4:3968M,5:3968M,6:3968M,7:3968M&quot;</strong></span></p></blockquote>
+<p><span style="color: rgb(0,0,0);"><strong>GRUB_CMDLINE_LINUX=&quot;console=tty0 console=ttyS0,115200n8 selinux=0 rd.lvm.lv=centos/root rd.lvm.lv=centos/swap intel_idle.max_cstate=1 intel_pstate=disable nmi_watchdog=0 mce=ignore_ce tsc=reliable&nbsp;lwkcpus=1.52-67,256-271:69.120-135,188-203:137.2-17,206-221:205.70-85,138-153:19.20-35,224-239:87.88-103,156-171:155.36-51,240-255:223.104-119,172-187 kernelcore=16G movable_node lwkmem=0:16G,1:16G,2:16G,3:16G,4:3968M,5:3968M,6:3968M,7:3968M&quot;</strong></span></p></blockquote>
 <p><em><span style="color: rgb(255,0,0);"><u>Note:</u>&nbsp;For installation&nbsp;on a newer Intel architecture CPUs with SMAP (Supervisor Mode Access Prevention)&nbsp;support, append 'nosmap' to the kernel command line. SMAP support will be&nbsp;enabled&nbsp;in future releases of mOS for HPC.</span></em></p>
 <h2>Recommended Kernel Boot Parameters</h2>
 <p><span style="color: rgb(0,0,0);">The following parameters and values are recommended for mOS for HPC.&nbsp; Not all combinations and variations of boot parameters have been validated and tested.&nbsp; Boot failure is possible if, for example, lwkcpus and lwkmem are not properly set for your system.&nbsp; Please refer to Documentation/kernel-parameters.txt in the mOS for HPC kernel source for further details.</span></p>
