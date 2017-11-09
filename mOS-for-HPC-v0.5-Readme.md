@@ -32,7 +32,7 @@
 <p>The development platform for mOS for HPC v0.5 has been Intel(R) Xeon Phi(TM) processors 7250 with 96GiB of DRAM and 16GiB of MCDRAM and&nbsp;booted in SNC-4 cluster mode, Flat memory mode. &nbsp;Your mileage may vary on other platforms and configurations in terms of functionality and performance:</p>
 <ul>
 <li>If you use the Intel (R) Xeon Phi(TM) processor 7230, then&nbsp;Quadrant cluster mode, Flat memory mode is recommended.</li>
-<li>If you want to make full MCDRAM available to applications on Intel (R) Xeon Phi(TM) processors, you must verify that MCDRAM is hot-swap-able in the BIOS settings (please see [Administrator's Guide](https://github.com/intel/mOS/wiki/mOS-for-HPC-v0.5-Administrator's-Guide)).</li>
+<li>If you want to make full MCDRAM available to applications on Intel (R) Xeon Phi(TM) processors, you must verify that MCDRAM is hot-swap-able in the BIOS settings (please see [Administrator's Guide](https://github.com/intel/mOS/wiki/mOS-for-HPC-v0.5-Administrator's-Guide) [Administrator's Guide](https://github.com/intel/mOS/wiki/mOS-for-HPC-v0.5-Administrator's-Guide)).</li>
 <li>The development team has observed lower performance of mOS for HPC when running in the cache memory mode on Intel(R) Xeon Phi(TM) processors, which is not necessarily attributed to hardware.</li>
 <li>Limited testing has been performed on systems with the Intel (R) Xeon (R) processor E7-88xx and on systems with the Intel(R) Xeon(R) Platinum 8168 processor.</li>
 <li>Processors outside of the x86_64 architecture designation in Linux are unsupported &ndash; the kernel code will not configure and build.</li></ul>
