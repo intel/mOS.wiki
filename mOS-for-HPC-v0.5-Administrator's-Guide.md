@@ -25,7 +25,7 @@
 <td colspan="1">GRUB</td></tr></tbody></table>
 <p>You may need to modify the&nbsp;steps documented here if you have different hardware or software.&nbsp; See the mOS for HPC v0.5 Readme for information about platform requirements.</p>
 <h2>Check out</h2>
-<p>The mOS for HPC source can be checked out from GitHub at&nbsp;<a href="https://github.com/intel/mOS/wiki">https://github.com//intel/mOS</a>.&nbsp;</p>
+<p>The mOS for HPC source can be checked out from GitHub at&nbsp;<a href="https://github.com/intel/mOS/wiki">https://github.com/intel/mOS</a>.&nbsp;</p>
 <blockquote>
 <p><strong>[admin@head ~]$ git clone <a href="https://github.com/intel/mOS.git">https://github.com/intel/mOS.git</a></strong><br /><strong>Cloning into 'mOS'...</strong><br /><strong>remote: Counting objects: 5049465, done.</strong><br /><strong>remote: Total 5049465 (delta 0), reused 0 (delta 0), pack-reused 5049465</strong><br /><strong>Receiving objects: 100% (5049465/5049465), 1.07 GiB | 1.25 MiB/s, done.</strong><br /><strong>Resolving deltas: 100% (4155499/4155499), done.</strong><br /><strong>Checking out files: 100% (56357/56357), done.</strong><br /><strong>[admin@head ~]$ cd mOS</strong><br /><strong>[admin@head mOS]$ git checkout 4.9.44_0.5.mos</strong><br /><strong> Branch 4.9.44_0.5.mos set up to track remote branch 4.9.44_0.5.mos from origin.</strong><br /><strong>Switched to a new branch '4.9.44_0.5.mos'</strong><br /><strong>[admin@head mOS]$</strong></p></blockquote>
 <h2>Configuration</h2>
