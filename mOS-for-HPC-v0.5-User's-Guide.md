@@ -1,4 +1,3 @@
-
 <h1>Node resource management</h1>
 <p>mOS for HPC combines a lightweight kernel with Linux. Resources, e.g., CPUs and physical memory blocks, are either managed by the LWK or the Linux kernel. The process of giving resources to the LWK, thereby taking them away from Linux management, is called <strong>designation</strong>. Resources that have been designated for the LWK are still visible from Linux but are now under LWK control. For example, the Linux kernel, when directed to do so, can perform I/O using memory designated for the LWK, but the LWK decides how that memory is managed. LWK resource designation can be done at boot time, or later using the lwkctl command.</p>
 <p>Giving some or all the designated LWK resources to an mOS process is called <strong>reservation</strong> and is done at process launch time using a utility called yod (see below). The third stage, <strong>allocation</strong>, happens when a running process requests a resource; e.g., through calls like mmap() or sched_setaffinity(). A process can only allocate resources that have been reserved for it at launch time, and designated as an LWK resource before that.</p>
@@ -136,7 +135,7 @@
 <p><span><span>For use on clusters with Intel(R) Omni-Path Fabric<br /></span></span><span>Forces PSM2 to&nbsp;</span><strong>not</strong><span>&nbsp;affinitize the PSM2 progress thread.</span></p>
 <p>&nbsp;</p></td></tr></tbody></table>
 <h1>&nbsp;Utility Thread Application Programmer's Interface</h1>
-<p>The UTIlity thread API (UTI API) has been developed by RIKEN Advanced Institute for Computational Science - Japan, Sandia Natopnal Laboratories, and Intel Corp. with feedback from Fujitsu and Argonne National Laboratory.</p>
+<p>The UTIlity thread API (UTI API) has been developed by RIKEN Advanced Institute for Computational Science - Japan, Sandia National Laboratories, and Intel Corp. with feedback from Fujitsu and Argonne National Laboratory.</p>
 <h2>Why use this API?</h2>
 <p>The UTI API allows run-times and applications to control the placement of the threads which are not the primary&nbsp;computational threads within the application.</p>
 <p>The API:</p>
