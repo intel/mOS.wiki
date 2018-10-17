@@ -30,7 +30,7 @@
 <p><strong>$ git clone <a href="https://github.com/intel/mOS.git">https://github.com/intel/mOS.git</a></strong><br /><strong>Cloning into 'mOS'...</strong><br /><strong>remote: Counting objects: 5099718, done.</strong><br /><strong>remote: Compressing objects: 100% (10063/10063), done.</strong><br /><strong>remote: Total 5099718 (delta 22076), reused 27221 (delta 21785), pack-reused 5067822</strong><br /><strong>Receiving objects: 100% (5099718/5099718), 1.11 GiB | 8.70 MiB/s, done.</strong><br /><strong>Resolving deltas: 100% (4193714/4193714), done.</strong><br /><strong>Checking out files: 100% (56386/56386), done.</strong><br /><strong>$ cd mOS</strong><br /><strong>mOS $&nbsp;git checkout 4.9.107_0.6.mos</strong></p>
 <p><strong>Checking out files: 100% (3658/3658), done.</strong><br /><strong>Branch 4.9.107_0.6.mos set up to track remote branch 4.9.107_0.6.mos from origin.</strong><br /><strong>Switched to a new branch '4.9.107_0.6.mos'</strong><br /><strong>mOS $</strong></p></blockquote>
 <h2>Configuration</h2>
-<p>The mOS for HPC source contains the <em>.config.mos</em>&nbsp;example file that should be used to configure it.&nbsp;The table below shows the settings needed to configure the source code.&nbsp;</p>
+<p>The mOS for HPC source contains the <em>config.mos</em>&nbsp;example file that should be used to configure it.&nbsp;The table below shows the settings needed to configure the source code.&nbsp;</p>
 <table>
 <tbody>
 <tr>
