@@ -20,7 +20,7 @@
 <p>Please consult the yod man page for a more thorough description of the yod arguments. &nbsp;Please consult the mpirun man page for further information on&nbsp;<em>mpirun-args</em>.</p>
 <p>In addition to the arguments documented in the yod man page, there are some experimental options.&nbsp; They can easily change or even disappear in future releases.&nbsp;&nbsp;Some of the experimental options are described in the table below.&nbsp; All of these are&nbsp;passed to yod via the <code>--opt </code>option.</p>
 <p><br /></p>
-<table class="wrapped"><colgroup><col style="width: 147.0px;" /><col style="width: 149.0px;" /><col style="width: 791.0px;" /><col style="width: 672.0px;" /></colgroup>
+<table class="wrapped"><colgroup><col style="width: 147.0px;" /><col style="width: 149.0px;" /><col style="width: 791.0px;" /><col style="width: 699.0px;" /></colgroup>
 <tbody>
 <tr>
 <th>Option</th>
