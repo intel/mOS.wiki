@@ -8,3 +8,5 @@
 **User's Guide**  
 &nbsp;&nbsp;&nbsp;&nbsp;[v0.7](https://github.com/intel/mOS/wiki/mOS-for-HPC-v0.7-User's-Guide), [v0.6](https://github.com/intel/mOS/wiki/mOS-for-HPC-v0.6-User's-Guide), [v0.5](https://github.com/intel/mOS/wiki/mOS-for-HPC-v0.5-User's-Guide), 
 [v0.4](https://github.com/intel/mOS/wiki/mOS-for-HPC-v0.4-User's-Guide)  
+**Other Info**  
+&nbsp;&nbsp;&nbsp;&nbsp;[An mOS flyer](https://github.com/intel/mOS/wiki/PDF_files/2019.11.09_mOS_flyer.pdf)
