@@ -1,3 +1,4 @@
+
 <h1>Node resource management</h1>
 <p>mOS for HPC combines a lightweight kernel (LWK)&nbsp;with Linux. Resources, e.g., CPUs and physical memory blocks, are either managed by the LWK or by the Linux kernel. The process of giving resources to the LWK, thereby taking them away from Linux management, is called <strong>designation</strong>. Resources that have been designated for the LWK are still visible from Linux but are now under LWK control. For example, the Linux kernel, when directed to do so, can perform I/O using memory designated for the LWK, but the LWK decides how that memory is managed. LWK resource designation can be done at boot time, or later using the lwkctl command.</p>
 <p>Giving some or all the designated LWK resources to an mOS process is called <strong>reservation</strong> and is done at process launch time using a utility called yod (see below). The third stage, <strong>allocation</strong>, happens when a running process requests a resource; e.g., through calls like mmap() or sched_setaffinity(). A process can only allocate resources that have been reserved for it at launch time, and designated as an LWK resource before that.</p>
@@ -338,7 +339,7 @@
 <p>Avoid the use of pthread_attr_setaffinity_np when specifying a location with the uti_attr object. The pthread_attr_setaffinity_np directive is prioritized over the uti_attr location requests. If valid CPUs are specified, this&nbsp;action may alter the placement directives requested by the UTI attributes object. If invalid CPUs are provided, this will result in the uti_pthread_create interface returning EINVAL with no utility thread created.</p>
 <p>Avoid the use&nbsp;of pthread_attr_set_schedparam and pthread_attr_setschedpolicy when specifying a behavior within the uti_attr_object. These attributes are prioritized over the uti_attr behavior requests.&nbsp;Usage may alter the actions that would have been taken based on the uti_attributes behavior hints. A policy or param that is invalid for an mOS process will result in the uti_pthread_create interface returning EINVAL with no utility thread created.</p>
 <h1>Shared Memory with XPMEM</h1>
-<p>The XPMEM implementation of mOS is derived from the open source XPMEM implementation <a href="https://github.com/hjelmn/xpmem" style="text-align: left;text-decoration: none;"><u style="text-decoration: underline;">https://github.com/hjelmn/xpmem.</u></a> It is compatible with the open source XPMEM implementation w.r.t user APIs. <span style="color: rgb(51,51,51);text-decoration: none;">The user API description can be found either at the </span>open source XPMEM implementation specified at the link above or can be found in mOS XPMEM installation header files mentioned in the table below. In addition few fixes were done to the user space XPMEM library. Users can pick up these changes by re-building/linking their applications with mOS user space XPMEM library.</p>
+<p>The XPMEM implementation of mOS is derived from the open source XPMEM implementation <a style="text-align: left;text-decoration: none;" href="https://github.com/hjelmn/xpmem"><u style="text-decoration: underline;">https://github.com/hjelmn/xpmem.</u></a> It is compatible with the open source XPMEM implementation with respect to user APIs. <span style="color: rgb(51,51,51);text-decoration: none;">The user API description can be found either at the </span>open source XPMEM implementation specified at the link above or can be found in mOS XPMEM installation header files mentioned in the table below. In addition, a few fixes were made to the user space XPMEM library. Users can pick up these changes by re-building/linking their applications with mOS user space XPMEM library.</p>
 <table class="wrapped"><colgroup><col /><col /></colgroup>
 <tbody>
 <tr>
@@ -352,7 +353,7 @@
 <td>/usr/include/xpmem/</td></tr></tbody></table>
 <p>XPMEM kernel module is loaded during the kernel boot up and will be ready to use upon a successful boot up without any additional steps needed by the user.</p>
 <h2>Hugepage constraints</h2>
-<p>The mOS XPMEM implementation supports huge pages for the attached virtual memory. This usage of huge pages for an attachment is subjected to constraints mentioned below. In the description below a owner process is any user process that shares its virtual address space to be consumed by others and non-owner is any other user process that attaches the shared address space of the owner process in its own virtual address space and accesses the shared memory. The below table lists the constraints for huge page usage in the non-owner attachments and provides recommendation to limit each such scenarios.</p>
+<p>The mOS XPMEM implementation supports huge pages for the attached virtual memory. This usage of huge pages for an attachment is subjected to constraints mentioned below. Terminology: an owner process is any user process that shares its virtual address space to be consumed by others; a non-owner is any other user process that attaches the owner's shared address space into its own virtual address space and then accesses the shared memory. The below table lists the constraints for huge page usage in the mOS XPMEM implementation and provides recommendations for handling such constraints.</p>
 <p><br /></p>
 <table class="relative-table wrapped" style="width: 99.88%;"><colgroup><col style="width: 43.86%;" /><col style="width: 56.12%;" /></colgroup>
 <tbody>
@@ -381,17 +382,17 @@
 <tr>
 <td>
 <p>The length of shared segment.</p></td>
-<td>Need to be at least 2MB or 4MB based on the size of smallest huge TLB size supported by the hardware.&nbsp;</td></tr>
+<td>Needs to be at least 2MB or 4MB based on the size of smallest huge TLB size supported by the hardware.&nbsp;</td></tr>
 <tr>
 <td>
 <p>Holes in the virtual address space covered by the shared segment</p></td>
 <td>
-<p>It is recommended that the non-owner attaches to the owner's shared address space after it is mapped by the owner, Ex: using mmap, mremap or brk etc.&nbsp;Note that this still means one can create an XPMEM share over its virtual address space that is not mapped yet, instead it only recommends that an attachment is created only after the part of address space being attached to is mapped.</p></td></tr>
+<p>It is recommended that the non-owner attaches to the owner's shared address space after it is mapped by the owner, Ex: using mmap, mremap or brk etc.&nbsp;Note this still supports creating an XPMEM share over the owners virtual address space that is not mapped yet (a hole); this recommendation simply states that the owner regions being attach to need to be fully mapped first.</p></td></tr>
 <tr>
 <td>
 <p>Recreations of memory maps with larger sizes that could potentially result in using higher order huge pages</p></td>
 <td>
-<p>Alignment of an XPMEM attachment in the non-owner is largely dependent on the corresponding owner address space of the owner at the time of attachment. If the corresponding owner address space changes i.e. a previously existing map is unmapped and new map is created with large size, then it is recommended to detach the existing xpmem attachment and create a new attachment to ensure that the attachment is aligned to newly allocated huge page size in the owner.</p></td></tr></tbody></table>
+<p>Alignment of an XPMEM attachment in the non-owner is largely dependent on the corresponding owner address space of the owner at the time of attachment. If the corresponding owner address space changes i.e. a previously existing map is unmapped and a new map is created with large size, then it is recommended to detach the existing xpmem attachment and create a new attachment to ensure that the attachment is aligned to newly allocated huge page size in the owner.</p></td></tr></tbody></table>
 <table class="wrapped"><colgroup><col style="width: 218.0px;" /><col style="width: 645.0px;" /></colgroup>
 <tbody>
 <tr>
@@ -403,19 +404,19 @@
 <td>
 <p>The length of XPMEM attachment used</p></td>
 <td>
-<p>It need to be atleast 2MB or 4MB based on the size of smallest huge TLB size supported by the hardware.</p></td></tr>
+<p>It needs to be atleast 2MB or 4MB based on the size of smallest huge TLB size supported by the hardware.</p></td></tr>
 <tr>
 <td>
 <p>Fixed start virtual address used for the attachment&nbsp;</p></td>
 <td>
-<p>Its recommended that the application do not use a fixed start address (MAP_FIXED) for an&nbsp;attachment start address so that the kernel can choose a best huge page alignment for that attachment.</p></td></tr>
+<p>Its recommended that the application not use a fixed start address (MAP_FIXED) for an&nbsp;attachment start address so that the kernel can choose a best huge page alignment for that attachment.</p></td></tr>
 <tr>
 <td>
 <p>Offset of the attachment.&nbsp;</p></td>
 <td>
 <p>Offsets specifically that are not multiples of huge page size can result in attaching to an unaligned virtual memory start in the owner address space that in turn forces remap to use smaller pages if the resulting start/end address is in the middle of a huge page.&nbsp;</p></td></tr></tbody></table>
 <p><br /></p>
-<p>The yod option &lsquo;lwkmem-xpmem-stats&rsquo; has been implemented to capture the mOS XPMEM statistics while remapping huge pages. When this option is used the statistics would be printed on the dmesg by each LWK process at the end of the run. It can be used while running an LWK application to see if the application experienced one of the above constraints.</p>
+<p>The yod option &lsquo;lwkmem-xpmem-stats&rsquo; has been implemented to capture the mOS XPMEM statistics while remapping huge pages. When this option is used, the statistics are visible in the dmesg log by each LWK process at the end of the run. It can be used while running an LWK application to see if the application experienced one of the above constraints.</p>
 <p>Ex: yod -o lwkmem-xpmem-stats &lt;application&gt; &lt;application args&gt;<strong><br /></strong></p>
 <h1>Tracing mOS Code</h1>
 <p>Some components of the mOS&nbsp;LWK are instrumented with Linux' ftrace support.</p>
@@ -433,3 +434,11 @@
 <p>Tracing real workloads can easily overflow the trace ring, resulting in loss of data earlier in the run.&nbsp; This can be worked around easily by routing the ftrace pipe into a file prior to initiating the workload:</p>
 <p><code>&nbsp;&nbsp; $ cat /sys/kernel/debug/tracing/trace_pipe | tee my.ftrace</code></p>
 <p><br /></p>
+
+
+
+
+
+
+
+
