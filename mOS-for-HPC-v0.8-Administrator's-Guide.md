@@ -1,3 +1,4 @@
+
 <p>This document provides the instructions to check out, build, install, boot and validate mOS for HPC. All the instructions provided&nbsp;below are&nbsp;validated on the following system configurations:</p>
 <table class="wrapped"><colgroup><col /><col /></colgroup>
 <tbody>
@@ -292,9 +293,9 @@
 <p style="margin-left: 30.0px;">$&nbsp;sudo systemctl set-environment IRQBALANCE_BANNED_CPUS=$(cat /sys/kernel/mOS/lwkcpus_mask)</p>
 <p style="margin-left: 30.0px;">$ sudo service irqbalance restart</p></div>
 <p class="page view">Irrespective of whether a default&nbsp;LWK partition is created or not if a user is issuing lwkctl command subsequently after the boot up to dynamically create or delete the LWK partition then it is not necessary to repeat the above steps to manually restart the irqbalance daemon as it is automatically handled in the lwkctl command.</p>
-<p class="page view"><span style="color: rgb(255,0,0);"><u><em>Note:</em></u> lwkctl command does not have a context across two such commands. It&nbsp;can not&nbsp;save/restore a specific&nbsp;IRQBALANCE_BANNED_CPUS environment variables. It merely overwrites the existing value of the environment variable if it is already set in the systemd&nbsp;environment before&nbsp;issuing a lwkctl command. On a system if a specific value of this environment variable is necessary when there is no LWK partition then&nbsp;the user has to manually set the environment variable IRQBALANCE_BANNED_CPUS after deleting the LWK partition and restart the irqbalance daemon.</span></p>
+<p class="page view"><span style="color: rgb(255,0,0);"><u><em>Note:</em></u> lwkctl command does not have a context across two such commands. It&nbsp;can not&nbsp;save/restore specific&nbsp;IRQBALANCE_BANNED_CPUS environment variables. It merely overwrites the existing value of the environment variable if it is already set in the systemd&nbsp;environment before&nbsp;issuing a lwkctl command. On a system, if a specific value of this environment variable is necessary when there is no LWK partition then&nbsp;the user has to manually set the environment variable IRQBALANCE_BANNED_CPUS after deleting the LWK partition and restart the irqbalance daemon.</span></p>
 <h3 class="page view">Configuring irqbalance daemon</h3>
-<p class="page view">Issuing lwkctl commands in quick succession (ex: through some test scripts or unit tests) results in&nbsp;systemd&nbsp;disabling irqbalance daemon as a security measure.&nbsp;&nbsp;By default systemd limits the restart rate of its services. To overcome this one need to set up following file to ensure no such limits on restart rate is enforced by the systemd</p>
+<p class="page view">Issuing lwkctl commands in quick succession (ex: through some test scripts or unit tests) results in&nbsp;systemd&nbsp;disabling irqbalance daemon as a security measure.&nbsp;&nbsp;By default systemd limits the restart rate of its services. To overcome this, one needs to set up the following file to ensure no such limits on restart rate is enforced by the systemd</p>
 <p class="page view">For systemd version older than v230,</p>
 <p class="page view" style="margin-left: 30.0px;">$ sudo cat /etc/systemd/system/irqbalance.service.d/override.conf</p>
 <p class="page view" style="margin-left: 30.0px;">[Service]</p>
