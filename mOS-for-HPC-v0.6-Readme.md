@@ -64,6 +64,6 @@
 <h1>Where to get code</h1>
 <p>The mOS for HPC source can be checked out from GitHub at&nbsp;<a href="https://github.com/intel/mOS">https://github.com/intel/mOS</a>. &nbsp; Please see the Administrator's Guide for further instructions.</p>
 <h1>Where to report issues or ask questions</h1>
-<p>Register for the mOS for HPC mailing list at&nbsp;<a href="https://lists.01.org/mailman/listinfo/mos-devel">https://lists.01.org/mailman/listinfo/mos-devel</a>. Submit feedback and follow discussions through this list.&nbsp;Please note that this is the only mechanism for interactions with Intel on this project.</p>
+<p>Register for the mOS for HPC mailing list at&nbsp;<a href="https://groups.google.com/g/mos-devel/">https://groups.google.com/g/mos-devel/</a>. Please, submit feedback and follow discussions through this list.</p>
 <p>&nbsp;</p>
 <p><sup><span style="color: black;">*Other names and brands may be claimed as the property of others.</span></sup></p>
