@@ -2,8 +2,9 @@
 <h1>Node resource management</h1>
 <p>mOS for HPC combines a lightweight kernel (LWK)&nbsp;with Linux. Resources, e.g., CPUs and physical memory blocks, are either managed by the LWK or by the Linux kernel. The process of giving resources to the LWK, thereby taking them away from Linux management, is called <strong>designation</strong>. Resources that have been designated for the LWK are still visible from Linux but are now under LWK control. For example, the Linux kernel, when directed to do so, can perform I/O using memory designated for the LWK, but the LWK decides how that memory is managed. LWK resource designation can be done at boot time, or later using the lwkctl command.</p>
 <p>Giving some or all the designated LWK resources to an mOS process is called <strong>reservation</strong> and is done at process launch time using a utility called yod (see below). The third stage, <strong>allocation</strong>, happens when a running process requests a resource; e.g., through calls like mmap() or sched_setaffinity(). A process can only allocate resources that have been reserved for it at launch time, and designated as an LWK resource before that.</p>
+<p>Earlier versions of mOS sent most system calls to Linux CPUs for processing. Only about a dozen calls that directly affected LWK resources were handled by the LWK locally. Since version v0.8, Linux calls are no longer forwarded to Linux CPUs. The LWK has access to all the Linux kernel code and we found that running that code locally is more efficient and does not increase OS jitter of LWK cores. Linux CPUs are still needed to boot the system, handle interrupts and timer ticks, and occasionally as utility CPUs. A runtime system or a user can mark a given thread as a utility thread that may get moved to a Linux CPU if not enough idle LWK CPUs are available. Utility threads are usually not part of the high-performance computation but rather assist by monitoring or ensuring that progress is made in the background. As such, utility threads usually do not need a lot of compute power, but have a tendency to introduce noise into a system. Therefore, it is often best not to let them execute on the compute CPUs in use by the application. See the&nbsp;Utility Thread Application Programmer's Interface section further down.</p>
 <h1>Checking CPUs and memory designated to the lightweight kernel</h1>
-<p>The lwkctl command can be used to display the LWK partition information. This includes the list of LWK CPUs, LWK&nbsp;memory and syscall CPUs.&nbsp;</p>
+<p>The lwkctl command can be used to display the LWK partition information. This includes the list of LWK CPUs, LWK&nbsp;memory and utility CPUs.&nbsp;</p>
 <p>To see the output in human readable format use,</p>
 <pre>lwkctl -s</pre>
 <p>To see the output in raw format use,</p>
@@ -20,7 +21,7 @@
 <p>Please consult the yod man page for a more thorough description of the yod arguments. &nbsp;Please consult the mpirun man page for further information on&nbsp;<em>mpirun-args</em>.</p>
 <p>In addition to the arguments documented in the yod man page, there are some experimental options.&nbsp; They can easily change or even disappear in future releases.&nbsp;&nbsp;Some of the experimental options are described in the table below.&nbsp; All of these are&nbsp;passed to yod via the <code>--opt </code>option.</p>
 <p><br /></p>
-<table class="wrapped"><colgroup><col style="width: 147.0px;" /><col style="width: 199.0px;" /><col style="width: 791.0px;" /><col style="width: 622.0px;" /></colgroup>
+<table class="wrapped relative-table" style="width: 100.0%;"><colgroup><col style="width: 9.35098%;" /><col style="width: 15.8787%;" /><col style="width: 40.2067%;" /><col style="width: 34.5637%;" /></colgroup>
 <tbody>
 <tr>
 <th>Option</th>
@@ -28,62 +29,47 @@
 <th>Description</th>
 <th>Additional Notes</th></tr>
 <tr>
-<td><code>move-syscalls-disable</code></td>
-<td>None</td>
-<td>Disables system call migration from LWK CPUs to designated system call CPUs</td>
-<td><br /></td></tr>
-<tr>
-<td><code>lwkmem-blocks-allocated</code></td>
-<td>None</td>
-<td>
-<p>Enables the tracking and reporting of allocated LWK memory at process exit.</p>
-<p>The <strong>memory usage</strong> report counts the number of blocks that were allocated and collates that data&nbsp;by process, size and&nbsp;NUMA domain.</p>
-<p>The <strong>max memory usage by domain</strong> report shows the high water mark (in bytes) of each&nbsp;NUMA domain of a LWK process.</p></td>
-<td>
-<p>The <strong>memory usage </strong>report&nbsp;is a&nbsp;total count of block allocations. Block frees are not counted.&nbsp; Thus the total amount of memory allocations reported may exceed the amount of memory designated for the given NUMA domain.</p>
-<p>The <strong>max memory usage by domain</strong> shows the high water mark of each NUMA domain.&nbsp; These high water marks did not necessarily occur at the same time.&nbsp; Thus the process' overall high water mark may be less than the sum of the individual domain's high water marks.</p>
-<p>This option is useful for debugging.&nbsp; It has no other noticeable effect on the hosted applications.&nbsp; Both the existence of this option and the format of its output are subject to change.</p></td></tr>
-<tr>
-<td colspan="1"><code>lwkmem-interleave</code></td>
-<td colspan="1"><code><em>size</em></code>&nbsp;</td>
+<td colspan="1">lwkmem-report</td>
+<td colspan="1">&lt;level&gt;</td>
 <td colspan="1">
-<p>Controls the largest size of pages that will be interleaved by the LWK.</p>
-<p>When yod arguments result in reservation of more than one NUMA memory domain (per memory type), allocations will be interleaved within those domains.&nbsp; This option controls the largest page size that will be used for said interleaving.</p></td>
-<td colspan="1">
-<p>The default is 2m.&nbsp; Legal values are 4k, 2m, 1g and 0 (disabled).</p>
-<p>In SNC-4 flat mode, this option has no effect if yod is invoked with &quot;-R 1/4&quot; (N=4, 8, 12, ...).&nbsp; This is because yod will normally reserve CPUs and memory from the same NUMA domains in that case.&nbsp; However, this option does have an effect for all other cases of &quot;yod -R 1/N&quot; where N is not a multiple of 4.&nbsp; Specifically, MPI workloads that use 1 or 2 ranks per node have seen improved performance with interleaving.</p>
-<p>This option has no effect in quadrant flat mode, since there is only one NUMA domain per given memory type.</p></td></tr>
+<p>Generates a report of memory usage and writes to the kernel console when the process exits.</p>
+<p>level:</p>
+<p>0: default, no reporting</p>
+<p>1: physical memory report</p>
+<p>2: physical and virtual memory report</p></td>
+<td colspan="1">xpmem statistics are in the virtual memory report.</td></tr>
 <tr>
-<td colspan="1"><code>lwkmem-load-elf-disable</code></td>
-<td colspan="1"><br /></td>
-<td colspan="1">Disables loading the initialized/uninitialized sections of the ELF binary image into mOS memory for an mOS process.</td>
-<td colspan="1">The .data and/or .bss sections of a program are loaded into LWK memory by default.&nbsp; This option&nbsp;forces the .data&nbsp;and .bss sections to be loaded into Linux memory instead.&nbsp;</td></tr>
+<td colspan="1">lwkmem-vmr-disable</td>
+<td colspan="1">&lt;vmr&gt;</td>
+<td colspan="1">
+<p>Disables the use of LWK memory for the indicated VMR. Multiple comma separated VMRs can be specified. Supported vmr specifications: dbss, heap, anon_private, tstack</p></td>
+<td colspan="1"><br /></td></tr>
 <tr>
-<td colspan="1"><code>lwkmem-zeroes-check</code>&nbsp;</td>
-<td colspan="1">&nbsp;<code><em>options</em></code></td>
-<td colspan="1">
-<p>Tests LWK memory for zeroness as it is being accessed.&nbsp; The <em><code>options</code> </em>argument is a comma delimited list of the following values:</p>
-<ul>
-<li><code>free </code>Double-check the zeroness of non-dirty pages (dirty pages are assumed to be non-zero when freed).</li>
-<li><code>alloc </code>Double-check the zeroness of pages as they are allocated.</li>
-<li><code>release </code>Double-check the free list blocks as they are released at process exit (busy list blocks are assumed to be non-zero).&nbsp; This is a fairly expensive mode and may increase the amount of time for a process to exit.</li>
-<li><code>all </code>A synonym for <code>free,alloc,release.</code></li></ul>
-<p>Detections of non-zero bytes result in messages in the kernel log.&nbsp; These are limited to approximately one per page.</p>
-<p>In addition to the above, one can include <code>fix</code>, which will zero out any violations as they are detected.</p></td>
-<td colspan="1">This is for diagnostic purposes only.&nbsp; Violations should be treated as bugs in mOS; running in fix mode should never be considered as a supported mode.</td></tr>
+<td colspan="1">lwkmem-pma-cache</td>
+<td colspan="1">&lt;page_type:num_pages&gt;</td>
+<td colspan="1">Specify the number of cached physical pages to maintain for each of the page sizes. The default is 512 4k and 2m pages, and 4 1g pages. Multiple comma-separated arguments can be specified.</td>
+<td colspan="1"><br /></td></tr>
 <tr>
-<td colspan="1">
-<p><code>lwkmem-prot-none-delegation-enable</code></p></td>
-<td colspan="1">&nbsp;None</td>
-<td colspan="1">
-<p>Some applications&nbsp;mmap large areas of memory with protections of PROT_NONE.&nbsp; These are, without further modification,&nbsp;inaccessible regions.&nbsp; And therefore it may not be desirable to&nbsp;(immediately) back them with LWK memory.&nbsp; This option defers such backing, leaving unbacked holes in the LWK process' virtual memory.&nbsp; These holes (or portions of holes) may be re-harvested later with mmap() or mprotect() calls that change the protections to something that is accessible.</p></td>
-<td colspan="1">This option&nbsp;has been useful in running code on the OpenJDK&nbsp;Java Virtual Machine, from Oracle Corp.</td></tr>
+<td colspan="1">lwkmem-pma</td>
+<td colspan="1">&lt;physical_mem_alloc&gt;</td>
+<td colspan="1">Specify the physical memory allocator to be used. Currently the only physical memory allocater implemented is the 'buddy' allocator.</td>
+<td colspan="1"><br /></td></tr>
 <tr>
+<td colspan="1">lwksched-disable-setaffinity=</td>
+<td colspan="1">&lt;errno&gt;</td>
+<td colspan="1">Do not perform any action as a result of the sched_setaffinnity system call if the target is an mOS thread.&nbsp;On return from the system call, set the returned ERRNO to the value provided.</td>
 <td colspan="1">
-<p><span style="color: rgb(53,53,53);text-decoration: none;">lwkmem-xpmem-stats</span></p></td>
-<td colspan="1"><br /></td>
-<td colspan="1">Enables recording of XPMEM statistics during the application run and display them at process exit.</td>
-<td colspan="1">This is a debug option. It can be used&nbsp;to&nbsp;find XPMEM performance bottlenecks while using&nbsp;huge pages.</td></tr>
+<p>Examples:</p>
+<p>(1)&nbsp; --opt lwksched-disable-setaffinity=0 will no-op the system call.</p>
+<p>(2) &nbsp;--opt lwksched-disable-setaffinity=38 will cause the system call to fail with ENOSYS</p>
+<p>This option is useful for debugging.&nbsp; There are no plans to make it officially supported.</p></td></tr>
+<tr>
+<td colspan="1">lwksched-enable-rr=</td>
+<td colspan="1">&lt;time_quantum&gt;</td>
+<td colspan="1">Modify the time quantum for round robin dispatching or disable round robin dispatching. By default, when more than one thread is executing on a CPU, round robin dispatching is automatically enabled with a 100ms time quantum. Each thread will execute&nbsp;up to the value of&nbsp; &lt;time_quantum&gt; milliseconds before being preempted by another thread of equal priority. The minimum supported time quantum is 10ms. If a value of 0 is specfied, automatic round robin dispatching will be disabled.&nbsp;</td>
+<td colspan="1">
+<p>Be default, no timer tick will occur if only one lwk thread is runnable on an LWK CPU.</p>
+<p><br /></p></td></tr>
 <tr>
 <td colspan="1"><code>lwksched-stats</code></td>
 <td colspan="1">&nbsp;<code><em>level</em></code></td>
@@ -96,7 +82,6 @@
 <p><span style="color: rgb(53,53,53);">CPU MAX_RUNNING: high water mark of the number of tasks enqueued to the mOS run queue, including kernel tasks. </span></p>
 <p><span style="color: rgb(53,53,53);">GUEST_DISPATCH: number of times a non-mOS thread (kernel thread) was dispatched on this CPU. </span></p>
 <p><span style="color: rgb(53,53,53);">TIMER_POP: the number of timer interrupts. Typically this would be as a result of a POSIX timer expiring or RR dispatching, if enabled through the option lwksched-enable-rr </span></p>
-<p><span style="color: rgb(53,53,53);">SYS_MIGR: The number of system calls that were migrated to a Linux CPU for execution. </span></p>
 <p><span style="color: rgb(53,53,53);">SETAFFINITY: The number of sched_setaffinity system calls executed by this CPU. </span></p>
 <p><span style="color: rgb(53,53,53);">UTIL-CPU: indicator that this CPU has been designated as a utility CPU meant to run utility threads such as the OMP monitor and the PSM Progress threads.</span></p></td>
 <td colspan="1">
@@ -122,7 +107,43 @@
 <li>committed - A CPU that has a committed thread to run on it will use the fast dispatch mechanism. A CPU that is reserved by a process but does not have a thread assigned to run on it by the scheduler will request deep sleep using mwait.</li>
 <li>reserved - A CPU reserved by the process will use the fast dispatch mechanism. A CPU that is not reserved will request deep sleep using mwait.</li>
 <li>online - All LWK CPUs will use the fast dispatch mechanism. Deep sleep will never be requested.</li></ul></td>
-<td colspan="1"><span>The default &lt;MECHANISM,BOUNDARY&gt; is: &lt;mwait,reserved&gt;</span></td></tr></tbody></table>
+<td colspan="1"><span>The default &lt;MECHANISM,BOUNDARY&gt; is: &lt;mwait,reserved&gt;</span></td></tr>
+<tr>
+<td colspan="1">cmci-control</td>
+<td colspan="1">&lt;threshold, poll&gt;</td>
+<td colspan="1">
+<p>threshold:</p>
+<ul>
+<li>The number of correctable machine check events that must occur in a machine check bank before a correctable machine check interrupt is delivered to a LWK CPU that is hosting an mOS process. The value specified must be less than 32768.<span>&nbsp;</span><span>A value of 0 disables interrupt delivery to all LWK CPUs hosting the mOS process.</span></li>
+<li>'disable-cmci': same as threshold = 0</li>
+<li>'max-threshold': Set threshold to the maximum allowed value. This will typically be 32767 on newer hardware platforms. (note: this is the new default behavior)</li></ul>
+<p>poll:</p>
+<ul>
+<li>'disable-poll': Polling will be disabled on the LWK CPUs that are hosting the mOS process. (note: this was the default behavior before this commit and will remain the default behavior)</li>
+<li>'enable-poll': Polling will be enabled and operate with the same interval, behavior, and control as in the Linux OS</li></ul></td>
+<td colspan="1">
+<p>In all cases, when the mOS process ends, the machine check banks owned by the associated CPUs will be checked and any pending machine check events will be logged, even if we have not reached the threshold. Also any disabled CMCI's will be re-enabled, any modified thresholds will be restored, and polling will be re-enabled.</p>
+<p>If a threshold is requested and the hardware does not support that threshold value, an info message will be written to the console log. There will be one message written per boot.</p></td></tr>
+<tr>
+<td colspan="1">enable-balancer</td>
+<td colspan="1">&lt;type, param1, param2, param3&gt;</td>
+<td colspan="1">
+<p>type:</p>
+<p>Can be either the value 'push' or 'pull'.</p>
+<ul>
+<li>push: This type of balancing action is initiated during the normal round robin scheduler timer tick.&nbsp; A thread may be pushed to an idle or lightly loaded CPU.
+<ul>
+<li>param1: Consider when delta load with target candidate greater than this value. Default: 12</li>
+<li>param2: Consider when overcommitted CPU has executed for more than this time without blocking or yielding. Default 20ms</li>
+<li>param3: The number of ms before a target CPU can be a target of another push. Default 10ms.</li></ul></li>
+<li>pull: This type of balancing action occurs when a CPU goes into the idle state or if it has been in the idle state for a specified period of time. This idle CPU will look for the busiest CPU and potentially pull a thread from that CPU.
+<ul>
+<li>param1: idle timer tick frequency. Default: 100ms.</li>
+<li>param2: overcommit threshold. Default: 20ms.</li>
+<li>param3: idle time before first pull action. Default: 0ms.</li></ul></li></ul></td>
+<td colspan="1">
+<p>Can be useful in environments when CPU over-commitment cannot be avoided and the run-times are not able to intelligently place threads. If the enable-balancer option is speciffed with no parameters, the &quot;pull&quot; balancer will be the default and will use the default parameter values shown. If parameter values are not specified, the listed default values will be used.</p>
+<p><br /></p></td></tr></tbody></table>
 <h1>Recommended environment variables</h1>
 <p>The mOS kernel will reserve unique CPU and memory resources for each process/rank within a node and will assign threads to the CPU resources owned (reserved) by the process. For these reasons, it is advisable to apply these runtime specific environment variables in order not to interfere with this mOS behavior.</p>
 <table class="wrapped"><colgroup><col /><col /><col /></colgroup>
@@ -339,7 +360,7 @@
 <p>Avoid the use of pthread_attr_setaffinity_np when specifying a location with the uti_attr object. The pthread_attr_setaffinity_np directive is prioritized over the uti_attr location requests. If valid CPUs are specified, this&nbsp;action may alter the placement directives requested by the UTI attributes object. If invalid CPUs are provided, this will result in the uti_pthread_create interface returning EINVAL with no utility thread created.</p>
 <p>Avoid the use&nbsp;of pthread_attr_set_schedparam and pthread_attr_setschedpolicy when specifying a behavior within the uti_attr_object. These attributes are prioritized over the uti_attr behavior requests.&nbsp;Usage may alter the actions that would have been taken based on the uti_attributes behavior hints. A policy or param that is invalid for an mOS process will result in the uti_pthread_create interface returning EINVAL with no utility thread created.</p>
 <h1>Shared Memory with XPMEM</h1>
-<p>The XPMEM implementation of mOS is derived from the open source XPMEM implementation <a style="text-align: left;text-decoration: none;" href="https://github.com/hjelmn/xpmem"><u style="text-decoration: underline;">https://github.com/hjelmn/xpmem.</u></a> It is compatible with the open source XPMEM implementation with respect to user APIs. <span style="color: rgb(51,51,51);text-decoration: none;">The user API description can be found either at the </span>open source XPMEM implementation specified at the link above or can be found in mOS XPMEM installation header files mentioned in the table below. In addition, a few fixes were made to the user space XPMEM library. Users can pick up these changes by re-building/linking their applications with mOS user space XPMEM library.</p>
+<p>The XPMEM implementation of mOS is derived from the open source XPMEM implementation <a style="text-align: left;text-decoration: none;" href="https://gitlab.com/hjelmn/xpmem"><u style="text-decoration: underline;">https://gitlab.com/hjelmn/xpmem.</u></a> It is compatible with the open source XPMEM implementation with respect to user APIs. <span style="color: rgb(51,51,51);text-decoration: none;">The user API description can be found either at the </span>open source XPMEM implementation specified at the link above or can be found in mOS XPMEM installation header files mentioned in the table below. In addition, a few fixes were made to the user space XPMEM library. Users can pick up these changes by re-building/linking their applications with mOS user space XPMEM library.</p>
 <table class="wrapped"><colgroup><col /><col /></colgroup>
 <tbody>
 <tr>
@@ -434,11 +455,3 @@
 <p>Tracing real workloads can easily overflow the trace ring, resulting in loss of data earlier in the run.&nbsp; This can be worked around easily by routing the ftrace pipe into a file prior to initiating the workload:</p>
 <p><code>&nbsp;&nbsp; $ cat /sys/kernel/debug/tracing/trace_pipe | tee my.ftrace</code></p>
 <p><br /></p>
-
-
-
-
-
-
-
-
