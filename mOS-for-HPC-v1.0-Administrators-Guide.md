@@ -185,11 +185,10 @@
 </blockquote>
 <h2>Recommended Kernel Boot Parameters</h2>
 <p>
-  <span style="color: rgb(0,0,0);">The following parameters and values are recommended for mOS for HPC.  Not all combinations and variations of boot parameters have been validated and tested.  Boot failure is possible if, for example, lwkcpus and lwkmem are not properly set for your system. It is recommended that the<span style="color: rgb(0,0,0);"> <em>lwkcpus </em>and <em>lwkmem </em>parameters be omitted and the lightweight kernel partition created after booting using the <em>lwkctl</em> command. The lwkctl command supports creating an LWK partition using automatic configuration of memory and CPUs. The command also supports deleting of the LWK partition.  The resulting auto configuration from the lwkctl command can then later be used in the kernel boot parameters as a known good initial configuration if desired. <span style="color: rgb(0,0,0);">Please refer to Documentation/kernel-parameters.txt in the mOS for HPC kernel source for further details.</span> </span> </span>
+  The following parameters and values are recommended for mOS for HPC.  Not all combinations and variations of boot parameters have been validated and tested.  Boot failure is possible if, for example, lwkcpus and lwkmem are not properly set for your system. It is recommended that the <em>lwkcpus</em> and <em>lwkmem</em> parameters be omitted and the lightweight kernel partition created after booting using the <em>lwkctl</em> command. The <em>lwkctl</em> command supports creating an LWK partition using automatic configuration of memory and CPUs. The command also supports deleting of the LWK partition. The resulting auto configuration from the <em>lwkctl</em> command can then later be used in the kernel boot parameters as a known good initial configuration if desired. Please refer to Documentation/kernel-parameters.txt in the mOS for HPC kernel source for further details.
 </p>
 <p>
-  <span style="color: rgb(0,0,0);"> <br/>
-  </span>
+  <br/>
 </p>
 <table class="wrapped relative-table" style="width: 100.0%;">
   <colgroup> <col style="width: 9.76015%;"/> <col style="width: 8.2626%;"/> <col style="width: 81.9773%;"/> </colgroup>
@@ -229,7 +228,7 @@
     <tr>
       <td colspan="1">
         <p>lwkcpus</p>
-        <p>(not needed if using lwkctl)</p>
+        <p>(not needed if using <em>lwkctl</em>)</p>
       </td>
       <td colspan="1">
         <p>topology dependent</p>
@@ -239,7 +238,7 @@
       </td>
       <td colspan="1">
         <p>
-          <span style="color: rgb(23,43,77);">Boot-time designation of LWK CPUs is no longer necessary. It is now possible (and recommended) to boot the system without this option and then use the lwkctl command to designate LWK CPUs and memory once the system is up.</span>
+          <span style="color: rgb(23,43,77);">Boot-time designation of LWK CPUs is no longer necessary. It is now possible (and recommended) to boot the system without this option and then use the <em>lwkctl</em> command to designate LWK CPUs and memory once the system is up.</span>
         </p>
         <p>
           <span style="color: rgb(23,43,77);">CPUs to be controlled by the mOS LWK. This includes the CPUs that will be exclusively owned by the LWK and also Linux CPUs that will be used by mOS to host utility threads.</span>
@@ -249,7 +248,7 @@
     <tr>
       <td colspan="1">
         <p>lwkmem</p>
-        <p>(not needed if using lwkctl)</p>
+        <p>(not needed if using <em>lwkctl</em>)</p>
       </td>
       <td colspan="1">
         <p>topology dependent</p>
@@ -259,7 +258,7 @@
       </td>
       <td colspan="1">
         <p>
-          <span style="color: rgb(23,43,77);">Boot-time designation of LWK memory is no longer necessary. It is now possible (and recommended) to boot the system without this option and then use the lwkctl command to designate LWK CPUs and memory once the system is up.</span>
+          <span style="color: rgb(23,43,77);">Boot-time designation of LWK memory is no longer necessary. It is now possible (and recommended) to boot the system without this option and then use the <em>lwkctl</em> command to designate LWK CPUs and memory once the system is up.</span>
         </p>
         <p>Designate memory for use by mOS. The amount of memory requested is specified in parse_mem format (K,M,G). Or designate memory via NUMA domain. The LWK memory requested using this kernel command line can only come from the movable memory in the system. Use the 'kernelcore' command line argument explained below to specify the total amount of non-movable and movable memory in the system.</p>
         <p>
@@ -331,24 +330,24 @@
     <em>5.14.21_1.0.mos</em> </strong> entry during boot.</p>
 <h2 class="wiki-content">Using HBM in Sapphire Rapids</h2>
 <p class="wiki-content">
-  <span style="color: rgb(23,43,77);">HBM is treated as "EFI Specific Purpose Memory" by bios. The kernel is built with DAX configured. HBM memory on SPR is then presented to the OS as two DAX "devices", one for each socket. These devices can then be targeted using the DAXCTL command to reconfigure the contained HBM memory into system memory available to the OS as additional NUMA nodes. The command puts all of this memory into "zone movable" and prevents it from being used by any kernel allocations. Each of the 2 64G blocks of HBM memory will be in the movable zone. The following is the command that must be executed:</span>
+  HBM is treated as "EFI Specific Purpose Memory" by bios. The kernel must be built with DAX configured. HBM memory on a two socket SPR system is  presented to the OS as either two DAX devices when in non-SNC mode or eight DAX devices when in SNC-4 mode. These devices can then be targeted using the <em>daxctl</em> command to reconfigure the contained HBM memory into system memory available to the OS as additional NUMA nodes. The command puts all of this memory into <em>zone movable</em> and prevents it from being used by any kernel allocations. The HBM memory in each of the DAX devices will be reconfigured into Linux <em>zone movable</em> system memory. The following is the command that must be executed:
 </p>
 <p class="wiki-content">
   <strong>
-    <span style="color: rgb(23,43,77);">daxctl reconfigure-device --mode=system-ram all</span>
+    daxctl reconfigure-device --mode=system-ram all
   </strong>
 </p>
 <p class="wiki-content">
-  <span style="color: rgb(23,43,77);">Depending on your Linux distribution, you may need to modify the above command. It is possible that your system has udev rules that may attempt to online system memory. If so, then the above daxctl command will be racing with the udev rule to online memory, and may cause fragmentation in the Linux buddy allocator. This can lead to less than optimal usage of HBM memory both by Linux and by the LWK partition. Proper behavior can be observed looking at /proc/buddyinfo after boot. If all of the memory for the HBM NUMA nodes does not show up in the last column of the table, then this race condition is likely occurring. To fix this, modify the daxctl command so that only the udev rule is on-lining the memory. Also be sure to specify the movable_node parameter in the kernel command line (described earlier), otherwise the memory on-lined by the udev rule will all be on zone_normal and not useable by the LWK.</span>
+Depending on your Linux distribution, you may need to modify the above command. It is possible that your system has udev rules that may attempt to online system memory. If so, then the above <em>daxctl</em> command will be racing with the udev rule to online memory, and may cause fragmentation in the Linux buddy allocator. This can lead to less than optimal usage of HBM memory both by Linux and by the LWK partition. Proper behavior can be observed looking at /proc/buddyinfo after boot. If all of the memory for the HBM NUMA nodes does not show up in the last column of the table, then this race condition is likely occurring. To fix this, modify the <em>daxctl</em> command so that only the udev rule is on-lining the memory. Also be sure to specify the <em>movable_node</em> parameter in the kernel command line (described earlier), otherwise the memory on-lined by the udev rule will all be on zone_normal and not useable by the LWK.
 </p>
 <p class="wiki-content">
-  <span style="color: rgb(23,43,77);">
-    <strong>daxctl reconfigure-device --mode=system-ram --no-online all</strong>
-  </span>
+   <strong>
+    daxctl reconfigure-device --mode=system-ram --no-online all
+   </strong>
 </p>
 <h2>
-  <span style="color: rgb(23,43,77);"> </span>Run-Time LWK Partitioning using the lwkctl Utility</h2>
-<p class="wiki-content">In mOS for HPC the resources, CPUs and memory, can be dynamically partitioned between Linux and the LWK. An LWK partition can be created using the user space command utility 'lwkctl' after the kernel boots up. This command line utility will offline the resources on Linux and hand them over (designates) to the LWK and vice versa. Once this partitioning is complete, further resource partitioning between LWK processes (reservation) is done using the mOS job launch utility <em>yod</em>. The <em>lwkctl </em>command requires root privileges in order to create or delete an LWK partition. Both LWK CPU and LWK memory specifications need to be provided while creating an LWK partition. The specification value of <em>auto</em> is supported for both the LWK CPU and the LWK memory specifications. When <em>auto</em> is used, mOS will generate a topology-aware specification suitable for most HPC application environments.  Deleting an LWK partition deletes both LWK CPU and LWK memory designations. The command can also be used to view the current LWK partition.</p>
+Run-Time LWK Partitioning using the <em>lwkctl</em> Utility</h2>
+<p class="wiki-content">In mOS for HPC the resources, CPUs and memory, can be dynamically partitioned between Linux and the LWK. An LWK partition can be created using the user space command utility <em>lwkctl</em> after the kernel boots up. This command line utility will offline the resources on Linux and hand them over (designates) to the LWK and vice versa. Once this partitioning is complete, further resource partitioning between LWK processes (reservation) is done using the mOS job launch utility <em>yod</em>. The <em>lwkctl </em>command requires root privileges in order to create or delete an LWK partition. Both LWK CPU and LWK memory specifications need to be provided while creating an LWK partition. The specification value of <em>auto</em> is supported for both the LWK CPU and the LWK memory specifications. When <em>auto</em> is used, mOS will generate a topology-aware specification suitable for most HPC application environments.  Deleting an LWK partition deletes both LWK CPU and LWK memory designations. The command can also be used to view the current LWK partition.</p>
 <p class="wiki-content">
   <u>Quick Reference:</u>
 </p>
@@ -390,7 +389,7 @@
     <pre>lwkctl -s -r</pre>
   </li>
 </ul>
-<p>The following table is a complete description of the lwkctl command options.</p>
+<p>The following table is a complete description of the <em>lwkctl</em> command options.</p>
 <table class="relative-table wrapped" style="width: 86.5277%;">
   <colgroup>
     <col style="width: 23.6528%;"/>
@@ -438,7 +437,7 @@
     <tr>
       <td>--<strong>timeout</strong>, -<strong>t</strong>
       </td>
-      <td>Specifies the timeout (in seconds) that lwkctl will wait for a serialization lock.  This lock prohibits multiple  invocations  of lwkctl  that alter the partition from running concurrently.  The default is 300 (five minutes).  If specified as zero, then lwkctl will block indefinitely waiting for the lock.</td>
+      <td>Specifies the timeout (in seconds) that <em>lwkctl</em> will wait for a serialization lock.  This lock prohibits multiple  invocations  of <em>lwkctl</em>  that alter the partition from running concurrently.  The default is 300 (five minutes).  If specified as zero, then <em>lwkctl</em> will block indefinitely waiting for the lock.</td>
     </tr>
     <tr>
       <td>--<strong>force</strong>, -<strong>f</strong>
@@ -447,7 +446,7 @@
     </tr>
     <tr>
       <td>--<strong>verbose</strong>, -<strong>v </strong>&lt;<u>number</u>&gt;</td>
-      <td>Controls the verbosity of lwkctl.  Number is an integer between 0 and 4.</td>
+      <td>Controls the verbosity of <em>lwkctl</em>.  Number is an integer between 0 and 4.</td>
     </tr>
     <tr>
       <td>--<strong>help</strong>, -<strong>h</strong>
@@ -464,18 +463,18 @@
 <p class="wiki-content">lwkmem=&lt;n1&gt;:&lt;size1&gt;,&lt;n2&gt;:&lt;size2&gt;,...</p>
 <p class="wiki-content">
   <span style="color: rgb(0,0,0);">Where,</span> n1,n2,.. are NUMA node numbers. size1,size2,.. are sizes of the LWKMEM requests on corresponding NUMA node.</p>
-<p class="wiki-content">Based on the system need, this default LWK partition can be deleted later after the boot-up and a new LWK partition can be created using the lwkctl command.</p>
+<p class="wiki-content">Based on the system need, this default LWK partition can be deleted later after the boot-up and a new LWK partition can be created using the <em>lwkctl</em> command.</p>
 <p class="wiki-content">The specification of <em>auto </em>is not a supported kernel command line value for the <em>lwkcpu </em>or othe <em>lwkmem </em>parameters.</p>
-<p class="wiki-content">Tip: If you plan to use boot-time LWK partitioning, first use lwkctl to create the partition and display the resulting partition configuration. These values can then be used as a starting point for the boot time kernel parameters.</p>
+<p class="wiki-content">Tip: If you plan to use boot-time LWK partitioning, first use <em>lwkctl</em> to create the partition and display the resulting partition configuration. These values can then be used as a starting point for the boot time kernel parameters.</p>
 <p class="wiki-content">
   <em>
     <span style="color: rgb(255,0,0);">
-      <u>Note:</u> Linux interfaces to hotplug CPU and memory can not be used to further hotplug CPU and memory when an LWK partition is in place.  The LWK partition must be deleted to use those Linux interfaces.</span>
+      <u>Note:</u> Linux interfaces to hot-plug CPU and memory can not be used to further hot-plug CPU and memory when an LWK partition is in place.  The LWK partition must be deleted to use those Linux interfaces.</span>
   </em>
 </p>
 <h2>Validate operational state</h2>
 <p>In order to validate a successful installation, perform the following steps on the compute nodes where mOS for HPC is installed.</p>
-<p>To test that <em>yod </em>is functional, launch a simple application using <em>yod</em>:</p>
+<p>To test that <em>yod</em> is functional, launch a simple application using <em>yod</em>:</p>
 <blockquote>
   <p>
     <span style="color: rgb(0,0,0);"> <strong>$ yod /bin/echo hello</strong> </span>
@@ -502,7 +501,7 @@
   <strong>555555800000-555555821000 rw-p 00000000 00:00 0                          [heap] [LWK]</strong>
 </p>
 <p>The above example runs the <em>cat</em> program as an mOS process, reserving LWK memory resources for it.</p>
-<p>Alternatively, you can use the lwkctl utility to view the mOS version and LWK configuration.</p>
+<p>Alternatively, you can use the <em>lwkctl</em> utility to view the mOS version and LWK configuration.</p>
 <h4>Intel(R) Xeon(R) Example:</h4>
 <p>
   <strong>jeattine@skl-10:~&gt;lwkctl -s</strong>
@@ -630,7 +629,7 @@
   </p>
   <h2>Interrupt balancing</h2>
   <h3>LWKCPU awareness</h3>
-  <p>Typically distribution of interrupts across CPUs is managed by a user space daemon called irqbalance. This daemon is typically launched at the time of bootup by systemd. mOS supports the usage of irqbalance daemon for interrupt balancing, any other similar tools may need further adaptations in the mOS tool lwkctl.</p>
+  <p>Typically distribution of interrupts across CPUs is managed by a user space daemon called irqbalance. This daemon is typically launched at the time of bootup by systemd. mOS supports the usage of irqbalance daemon for interrupt balancing, any other similar tools may need further adaptations in the mOS tool <em>lwkctl</em>.</p>
   <p>In mOS the kernel tries to keep the interrupts on LWK CPUs minimal. If the balancer attempts to affinitize interrupts to LWK CPUs for interrupts not on the approved list, the request is denied by the mOS code and an informational message is printed to the console:</p>
   <p>
     <span style="color: rgb(0,0,0);">__irq_set_affinity(irq 333, mask 15) can not affinitize only to LWKCPUs ret -22</span>
