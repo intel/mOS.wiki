@@ -217,12 +217,7 @@
     <tr>
       <td colspan="2">
         <strong>lwksched-stats</strong>
-        <code>=&lt;<u>l</u>
-        </code>
-        <code>
-          <em>
-            <u>evel</u>&gt;</em>
-        </code>
+        =&lt;<u>level</u>&gt;
       </td>
       <td colspan="2">Output counters to the kernel log at the time of process exit. Data detail is controlled by &lt;level&gt;. A value of 1 will generate an entry for every mOS CPU that had more than one mOS thread committed to run on it. A value of 2 will add a summary record for the exiting mOS process. A value of 3 will add records for all CPUs in the process and a process summary record for the exiting process regardless of commitment levels. Information provided:<ul>
           <li>
@@ -261,7 +256,7 @@
         <strong>
           <span style="color: rgb(0,0,0);">util-threshold</span>
         </strong>
-        <code>=</code> <code>&lt;<u>X:Y</u>&gt;</code>
+        =&lt;<u>X:Y</u>&gt;
       </td>
       <td colspan="2">The <u>X</u> value indicates the maximum number of LWK CPUs that can be used for hosting utility threads. The <u>
           <span style="color: rgb(0,51,102);">Y </span>
@@ -394,7 +389,8 @@
 <p>YOD ENVIRONMENT VARIABLES</p>
 <p>YOD_VERBOSE may be used to control the verbosity. Specifying <strong>--verbose=</strong> on the command line takes precedence over this environment variable.</p>
 <h1>Recommended environment variables</h1>
-<p>The mOS kernel will reserve unique CPU and memory resources for each process/rank within a node and will assign threads to the CPU resources owned (reserved) by the process. For these reasons, it is advisable to prevent MPI implementations and high speed fabric implementations from placing processes and threads on specific CPUs. This behavior will likely cause a conflict with <em>yod</em>'s management of resources. For example, Intel MPI will by default attempt to pin ranks to specific CPUs. This action must be disabled by using I_MPI_PIN=off. Another example is in the <span style="color: rgb(23,43,77);">Intel(R) Omni-Path Fabric. It will attempt to place a worker thread on a specific CPU. To disable this behavior, HFI_NO_CPUAFFINITY=1 should be set. Set the appropriate environment variables for you particular environment/hardware. In addition, if you are running in an OpenMP environment and if you want mOS to place the OpenMP threads, then KMP_AFFINITY=none should be set. You can allow OpenMP to place threads. The mOS OS will respect OpenMP thread placement. </span>
+<p>The mOS kernel will reserve unique CPU and memory resources for each process/rank within a node and will assign threads to the CPU resources owned (reserved) by the process. For these reasons, it is advisable to prevent MPI implementations and high speed fabric implementations from placing processes and threads on specific CPUs. This behavior will likely cause a conflict with <em>yod</em>'s management of resources. For example, Intel MPI will by default attempt to pin ranks to specific CPUs. This action must be disabled by using I_MPI_PIN=off. Another example is in the Intel(R) Omni-Path Fabric. It will attempt to place a worker thread on a specific CPU. To disable this behavior, HFI_NO_CPUAFFINITY=1 should be set. Set the appropriate environment variables for you particular environment/hardware. In addition, if you are running in an OpenMP environment and if you want mOS to place the OpenMP threads, then KMP_AFFINITY=none should be set. You can allow OpenMP to place threads. The mOS OS will respect OpenMP thread placement.
+If left to its own defaults, OneCCL may attempt to affinitize worker threads onto CPUs outside of the LWK CPUs that have been reserved for the current process. This will result in an error being reported by the runtime and the application will be terminated. The same problem will occur if the user supplied an affinity list containing CPUs outside of the reserved LWK CPUs. If no CCL_WORKER_AFFINITY list is provided, YOD will create one prior to executing the application. It will assign the CCL worker threads to the last 4 CPUs in the sequence list of reserved LWK CPUs. If a valid affinity specification is provided by the caller, no change will be performed. The environment variable that controls this is: CCL_WORKER_AFFINITY.
 </p>
 <p>
   <br/>
