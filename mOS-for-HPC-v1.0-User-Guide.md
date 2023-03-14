@@ -40,8 +40,8 @@
     <tr>
       <td>--<strong>resources</strong>, -<strong>R </strong>&lt;<u>
           <span style="color: rgb(0,51,102);">fraction</span>
-        </u>, <strong>all</strong>, <strong>MPI</strong>, file:<u>map_file</u>&gt;</td>
-      <td>Reserves a portion of the LWK resources. If specified as a fraction, then the corresponding number of LWK cores and GPU devices are reserved, as well as an equal portion of the designated LWK memory. A <u>fraction</u> may be specified in floating point format or as a rational number M/N, where M and N are integers. If <strong>MPI </strong>is specified then MPI environment variables are used to determine the fractional amount  of  resources.   If <u>file:map_file</u> is specified, then a mapping file is used to specify LWK CPU and/or memory and/or number of utility threads per MPI rank. See RESOURCE MAP FILES for details. If <strong>all </strong>is specified, all designated LWK resources are reserved.  This option may not be combined with any of the --cpu, --cores, --gpus or --mem options.</td>
+        </u>, <strong>all</strong>, <strong>MPI</strong>, file:*map_file*&gt;</td>
+      <td>Reserves a portion of the LWK resources. If specified as a fraction, then the corresponding number of LWK cores and GPU devices are reserved, as well as an equal portion of the designated LWK memory. A *fraction* may be specified in floating point format or as a rational number M/N, where M and N are integers. If <strong>MPI </strong>is specified then MPI environment variables are used to determine the fractional amount  of  resources.   If <u>file:map_file</u> is specified, then a mapping file is used to specify LWK CPU and/or memory and/or number of utility threads per MPI rank. See RESOURCE MAP FILES for details. If <strong>all </strong>is specified, all designated LWK resources are reserved.  This option may not be combined with any of the --cpu, --cores, --gpus or --mem options.</td>
     </tr>
     <tr>
       <td>--<strong>cpus</strong>, -<strong>c </strong>&lt;<u>list</u>, <u>
