@@ -39,9 +39,8 @@
     </tr>
     <tr>
       <td>--<strong>resources</strong>, -<strong>R </strong>&lt;<u>
-          <span style="color: rgb(0,51,102);">fraction</span>
-        </u>, <strong>all</strong>, <strong>MPI</strong>, file:*map_file*&gt;</td>
-      <td>Reserves a portion of the LWK resources. If specified as a fraction, then the corresponding number of LWK cores and GPU devices are reserved, as well as an equal portion of the designated LWK memory. A *fraction* may be specified in floating point format or as a rational number M/N, where M and N are integers. If <strong>MPI </strong>is specified then MPI environment variables are used to determine the fractional amount  of  resources.   If <u>file:map_file</u> is specified, then a mapping file is used to specify LWK CPU and/or memory and/or number of utility threads per MPI rank. See RESOURCE MAP FILES for details. If <strong>all </strong>is specified, all designated LWK resources are reserved.  This option may not be combined with any of the --cpu, --cores, --gpus or --mem options.</td>
+          <span style="color: rgb(0,51,102);">fraction</span></u>, <strong>all</strong>, <strong>MPI</strong>, <strong>file</strong>:<u>map_file</u>&gt;</td>
+      <td>Reserves a portion of the LWK resources. If specified as a fraction, then the corresponding number of LWK cores and GPU devices are reserved, as well as an equal portion of the designated LWK memory. A <u>fraction</u> may be specified in floating point format or as a rational number M/N, where M and N are integers. If <strong>MPI </strong>is specified then MPI environment variables are used to determine the fractional amount  of  resources.   If <strong>file</strong>:<u>map_file</u> is specified, then a mapping file is used to specify LWK CPU and/or memory and/or number of utility threads per MPI rank. See RESOURCE MAP FILES for details. If <strong>all </strong>is specified, all designated LWK resources are reserved.  This option may not be combined with any of the <strong>--cpu</strong>, -<strong>-cores</strong>, <strong>--gpus</strong> or <strong>--mem</strong> options.</td>
     </tr>
     <tr>
       <td>--<strong>cpus</strong>, -<strong>c </strong>&lt;<u>list</u>, <u>
@@ -67,7 +66,7 @@
     </tr>
     <tr>
       <td>--<strong>gpus</strong>, -<strong>G </strong>&lt;<u>number</u>, <u>fraction</u>, <strong>all</strong>&gt;</td>
-      <td>Reserves the specified number of GPU devices for the command being launched. If <strong>all </strong>is specified, all available GPU devices are reserved.  Otherwise, if the argument specifies either a <u>number </u>of GPU devices to be reserved, or a <u>fraction </u>of the total GPU devices available for mOS use.  A fraction may be specified in floating point format or as a rational number M/N, where M and N are  integers.  Fractions must be in the interval (0, 1].  If <strong>MPI </strong>is specified then MPI environment variables are used to determine the fractional amount of GPU resources.  If this option is specified, then LWK CPUs must also be specified  via  either  the --<strong>cpus </strong>or the --<strong>cores </strong>option along with memory. This option and the --gpu-tiles option are mutually exclusive.</td>
+      <td>Reserves the specified number of GPU devices for the command being launched. If <strong>all </strong>is specified, all available GPU devices are reserved.  Otherwise, if the argument specifies either a <u>number </u>of GPU devices to be reserved, or a <u>fraction </u>of the total GPU devices available for mOS use.  A fraction may be specified in floating point format or as a rational number M/N, where M and N are  integers.  Fractions must be in the interval (0, 1].  If <strong>MPI </strong>is specified then MPI environment variables are used to determine the fractional amount of GPU resources.  If this option is specified, then LWK CPUs must also be specified  via  either  the --<strong>cpus </strong>or the --<strong>cores </strong>option along with memory. This option and the <strong>--gpu-tiles</strong> option are mutually exclusive.</td>
     </tr>
     <tr>
       <td>--<strong>gpu-tiles</strong>, -<strong>G </strong>&lt;<u>number</u>, <u>fraction</u>, <strong>all</strong>&gt;</td>
@@ -79,7 +78,7 @@
     <tr>
       <td>--<strong>util_threads</strong>, -<strong>u </strong>&lt;<u>number</u>&gt;</td>
       <td>Specify <u>number</u> of threads to be identified as utility threads within the process being launched. If a value  is specified,  the kernel will heuristically identify that number of threads as utility threads and provide special placement and behaviors to those threads. If no value is specified, the kernel will make no heuristic identification of utility threads. If the number of  utility threads is specified in the -<strong>R </strong>
-        <u>file:map_file</u> option then that value overrides the value specified here.</td>
+        <strong>file:</strong><u>map_file</u> option then that value overrides the value specified here.</td>
     </tr>
     <tr>
       <td>--<strong>resource_algorithm </strong>&lt;<strong>numa</strong>, <strong>simple</strong>, <strong>random</strong>&gt;</td>
