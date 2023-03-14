@@ -51,7 +51,7 @@
     </tr>
     <tr>
       <td>--<strong>cores</strong>, -<strong>C </strong>&lt;<u>number</u>, <u>fraction</u>, <strong>all</strong>, <strong>MPI</strong>&gt;</td>
-      <td>Reserves the specified LWK cores for the command being launched.  If <strong>all </strong>is specified, all  available LWK cores are reserved.  Otherwise, the argument specifies either a <u>number </u>of cores to be reserved, or a <u>fraction </u>of the overall LWK cores designated for mOS use.  A fraction may be specified in floating point format or as a rational number M/N, where M and N are integers.   Fractions must be in the interval (0, 1].  If <strong>MPI </strong>is specified then MPI environment variables are used to determine the fractional amount of core resources.</td>
+      <td>Reserves the specified number of LWK cores for the command being launched.  If <strong>all </strong>is specified, all  available LWK cores are reserved.  Otherwise, the argument specifies either a <u>number </u>of cores to be reserved, or a <u>fraction </u>of the overall LWK cores designated for mOS use.  A fraction may be specified in floating point format or as a rational number M/N, where M and N are integers.   Fractions must be in the interval (0, 1].  If <strong>MPI </strong>is specified then MPI environment variables are used to determine the fractional amount of core resources.</td>
     </tr>
     <tr>
       <td colspan="2"> The following options control reservation of LWK memory.  If specified, then LWK CPUs must also be specified via either  the  --<strong>cpus  </strong>or the --<strong>cores </strong>option.</td>
